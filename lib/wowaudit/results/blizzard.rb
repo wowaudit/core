@@ -1,7 +1,7 @@
 module Wowaudit
   module Results
     class Blizzard < Base
-      attr_accessor :data, :gems, :ilvl, :changed, :stat_info, :delve_info, :prey_info
+      attr_accessor :data, :gems, :ilvl, :changed, :stat_info, :delve_info, :prey_info, :derived_spec_id
 
       def initialize(character, response, commit_changes = true, skipped = false)
         super(character, response, commit_changes)
@@ -222,8 +222,12 @@ module Wowaudit
         update_field(target, :faction_id, FACTIONS.invert[@response.dig(:faction, :name)])
         update_field(target, :name, @response.dig(:name))
         update_field(target, :class_id, @response.dig(:character_class, :id))
-        # Their spec ids don't match the playable specializations, and there is no active spec to keep in sync
-        update_field(target, :current_spec_id, @response.dig(:active_spec, :id)) unless with_rulesets
+        # Their spec ids don't match the playable specializations, so the spec is derived from the talents instead
+        if with_rulesets
+          update_field(target, :current_spec_id, @derived_spec_id) if @derived_spec_id
+        else
+          update_field(target, :current_spec_id, @response.dig(:active_spec, :id))
+        end
 
         update_field(target, :level, @response[:level])
         if (media_zone = (@response[:media] && @response[:media][:assets].first[:value].split('/')[-2] rescue nil))

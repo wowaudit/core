@@ -4,6 +4,11 @@ module Audit
       def item_level(equipped_item)
         equipped_item.dig(:level, :value) || ItemLevels.lookup(@realm.game_version, equipped_item[:item][:id]) || 0
       end
+
+      # Random suffixes ("of the Bandit") are listed as bonus ids
+      def bonus_ids(equipped_item)
+        equipped_item[:bonus_list] || []
+      end
     end
   end
 end

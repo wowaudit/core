@@ -32,7 +32,7 @@ module Audit
             @character.details['current_gear'][item] = {
               'ilvl' => item_level(equipped_item),
               'id' => equipped_item[:item][:id],
-              'bonus_ids' => [],
+              'bonus_ids' => bonus_ids(equipped_item),
               'name' => equipped_item[:name],
               'enchant' => check_enchant(item, equipped_item),
               'sockets' => [],
@@ -97,6 +97,10 @@ module Audit
         ItemLevels.lookup(@realm.game_version, equipped_item[:item][:id]) || 0
       end
 
+      def bonus_ids(_equipped_item)
+        []
+      end
+
       def check_enchant(item, equipped_item)
         if CLASSIC_ERA_ENCHANT_SLOTS.include? item
           begin
@@ -124,7 +128,8 @@ module Audit
             @character.data["#{item}_enchant_name"] = ''
           end
 
-          { name: @character.data["#{item}_enchant_name"], quality: 4, id: equipped_item[:enchantments]&.first&.dig(:enchantment_id), missing: @character.data["#{item}_enchant_name"] == '' }
+          permanent = equipped_item[:enchantments]&.reject { |e| e.dig(:enchantment_slot, :type) == 'TEMPORARY' }&.first
+          { name: @character.data["#{item}_enchant_name"], quality: 4, id: permanent&.dig(:enchantment_id), missing: @character.data["#{item}_enchant_name"] == '' }
         end
       end
     end

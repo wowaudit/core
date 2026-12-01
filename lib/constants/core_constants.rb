@@ -3,7 +3,7 @@ CURRENT_VERSION = {
   classic_era: 105,
   classic_progression: 312,
   classic_anniversary: 203,
-  classic_forever: 2,
+  classic_forever: 3,
 }
 
 GAME_VERSIONS_WITHOUT_API = %w[].freeze
@@ -100,6 +100,7 @@ FIELDS = {
     :equipment,
     :professions,
     :pvp_summary,
+    :specializations,
     :status,
   ],
 }

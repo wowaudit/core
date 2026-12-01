@@ -34,6 +34,8 @@ module Wowaudit
           catalyst_charges: @details['catalyst_charges'],
           uncapped_crests: @details['uncapped_crests'],
           timeline: @details["timeline"],
+        } : {}).merge(@character.realm.game_version == 'classic_forever' ? {
+          talents: @details['talents'],
         } : {}).merge({ known_recipes_digest: @details['known_recipes_digest'] }.compact).merge(tier_items_metadata)
       end
 
