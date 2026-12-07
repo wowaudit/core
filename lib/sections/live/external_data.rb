@@ -48,8 +48,16 @@ module Audit
         end
 
         @character.data['bonus_rolls_left'] = bonus_roll['left']
-        @character.data['bonus_rolls_earned'] = bonus_roll['earned']
+        @character.data['bonus_rolls_earned'] = bonus_roll_progress_known?(bonus_roll) ? bonus_roll['earned'] : '?'
         @character.data['bonus_rolls_synced'] = format_bonus_roll_age(bonus_roll['updated_at'])
+      end
+
+      def bonus_roll_progress_known?(bonus_roll)
+        return false if bonus_roll.nil? || bonus_roll.empty?
+        return false unless bonus_roll.key?('earned') || bonus_roll.key?('cap')
+        return true if bonus_roll['source'] == 'rclootcouncil'
+
+        bonus_roll['earned'].to_i.nonzero? || bonus_roll['cap'].to_i.nonzero?
       end
 
       def bonus_roll_data

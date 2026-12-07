@@ -368,10 +368,12 @@ UNITY_WEEKLY_QUESTS = [93890, 93889, 93891, 93910, 93769, 93909, 93911, 93767, 9
 
 # https://www.wowhead.com/achievement=63325/omnium-folio-studies
 OMNIUM_FOLIO_STUDIES_ACHIEVEMENT = 63325
-# Account-wide points added in 12.1.7
-# https://www.wowhead.com/achievement=64290/the-power-of-stories
-# https://www.wowhead.com/achievement=64291/core-logic
-OMNIUM_FOLIO_POINT_ACHIEVEMENTS = [64290, 64291]
+# Quest id => achievement id. The live achievement API does not return these yet,
+# so the quest is what the profile records. Count whichever is present, once.
+OMNIUM_FOLIO_POINT_QUESTS = {
+  99508 => 64290, # Memories and Tales
+  99509 => 64291, # Archival Logic
+}.freeze
 
 RAID_DIFFICULTIES = {
   1 => 'raid_finder',

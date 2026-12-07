@@ -25,8 +25,8 @@ module Audit
           @character.data['toys_owned'] = @achievements[9670][:criteria][:child_criteria].first[:amount] rescue 0
           studies = @achievements.dig(OMNIUM_FOLIO_STUDIES_ACHIEVEMENT, :criteria)
           folio_amount = studies&.dig(:is_completed) ? 5 : studies&.dig(:amount).to_i
-          folio_amount += OMNIUM_FOLIO_POINT_ACHIEVEMENTS.count do |id|
-            @achievements.dig(id, :criteria, :is_completed)
+          folio_amount += OMNIUM_FOLIO_POINT_QUESTS.each_value.count do |achievement_id|
+            @achievements.dig(achievement_id, :criteria, :is_completed)
           end
           @character.data['folio_amount'] = "#{folio_amount} / 7"
         end
