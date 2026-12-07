@@ -265,7 +265,7 @@ SEASON_DATA = {
   18 => {
     first_period: 1077,
     pvp_season: 42,
-    bonus_roll_currency_id: 0,
+    bonus_roll_currency_id: 3418,
     spark_label: "Tidal Crafted",
     spark_ilvl_bump_bonus_id: [],
     catalyst_charge_achievement_id: 62872,
@@ -366,7 +366,12 @@ STORMARION_WEEKLY_QUESTS = [94581]
 # https://www.wowhead.com/quest=93744/unity-against-the-void
 UNITY_WEEKLY_QUESTS = [93890, 93889, 93891, 93910, 93769, 93909, 93911, 93767, 93912, 93913, 93892, 93766, 94457]
 
-OMNIUM_FOLIO = [96410, 96441, 96442, 96443, 96444]
+# https://www.wowhead.com/achievement=63325/omnium-folio-studies
+OMNIUM_FOLIO_STUDIES_ACHIEVEMENT = 63325
+# Account-wide points added in 12.1.7
+# https://www.wowhead.com/achievement=64290/the-power-of-stories
+# https://www.wowhead.com/achievement=64291/core-logic
+OMNIUM_FOLIO_POINT_ACHIEVEMENTS = [64290, 64291]
 
 RAID_DIFFICULTIES = {
   1 => 'raid_finder',

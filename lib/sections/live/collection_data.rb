@@ -23,8 +23,12 @@ module Audit
         if @achievements
           @character.data['mounts'] = @achievements[2143][:criteria][:child_criteria].first[:amount] rescue 0
           @character.data['toys_owned'] = @achievements[9670][:criteria][:child_criteria].first[:amount] rescue 0
-          folio_achievement = @achievements.dig(63325, :criteria)
-          @character.data['folio_amount'] = folio_achievement&.dig(:is_completed) ? "5 / 5" : "#{folio_achievement&.dig(:amount) || 0} / 5"
+          studies = @achievements.dig(OMNIUM_FOLIO_STUDIES_ACHIEVEMENT, :criteria)
+          folio_amount = studies&.dig(:is_completed) ? 5 : studies&.dig(:amount).to_i
+          folio_amount += OMNIUM_FOLIO_POINT_ACHIEVEMENTS.count do |id|
+            @achievements.dig(id, :criteria, :is_completed)
+          end
+          @character.data['folio_amount'] = "#{folio_amount} / 7"
         end
 
         if @data[:titles]

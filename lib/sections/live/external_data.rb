@@ -38,9 +38,9 @@ module Audit
 
       def add_game_data
         bonus_roll = bonus_roll_data
-        expected = Season.current.data[:bonus_roll_currency_id]
+        expected = Season.current.data[:bonus_roll_currency_id].to_i
 
-        if bonus_roll.nil? || bonus_roll.empty? || (expected && bonus_roll['currency_id'] != expected)
+        if bonus_roll.nil? || bonus_roll.empty? || (expected.positive? && bonus_roll['currency_id'].to_i != expected)
           @character.data['bonus_rolls_left'] = "?"
           @character.data['bonus_rolls_earned'] = "?"
           @character.data['bonus_rolls_synced'] = "-"
