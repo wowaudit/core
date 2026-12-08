@@ -38,6 +38,9 @@ module Audit
               'sockets' => [],
               'quality' => QUALITIES[equipped_item[:quality][:type].to_sym],
             }
+            if item == 'main_hand'
+              @character.details['current_gear'][item]['two_handed'] = equipped_item.dig(:inventory_type, :type) == 'TWOHWEAPON'
+            end
 
             @character.ilvl += item_level(equipped_item)
 
