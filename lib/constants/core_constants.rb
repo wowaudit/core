@@ -1059,6 +1059,9 @@ HEADER = {
       head neck shoulder back chest wrist hands waist legs feet
       finger_1 finger_2 trinket_1 trinket_2 main_hand off_hand ranged
     ].flat_map { |slot| %w[ilvl id name quality].map { |field| "#{slot}_#{field}" } },
+    *%w[
+      head shoulder back chest wrist hands legs feet main_hand off_hand ranged
+    ].flat_map { |slot| %w[enchant_name enchant_quality].map { |field| "#{slot}_#{field}" } },
     *(1..2).flat_map { |index| %w[name rank max_rank].map { |field| "profession_#{index}_#{field}" } },
     'honor_level',
     'honor_title',

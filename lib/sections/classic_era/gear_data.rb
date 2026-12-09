@@ -11,6 +11,8 @@ module Audit
         # Quickfix to not have a 0 returned, which messes up the spreadsheet
         @character.data["off_hand_enchant_quality"] = ''
         @character.data["off_hand_enchant_name"] = ''
+        @character.data["ranged_enchant_quality"] = ''
+        @character.data["ranged_enchant_name"] = ''
         tier_statuses = {
           '1' => 0,
           '2' => 0,
