@@ -9,6 +9,10 @@ module Audit
       def bonus_ids(equipped_item)
         equipped_item[:bonus_list] || []
       end
+
+      def enchant_slots
+        CLASSIC_FOREVER_ENCHANT_SLOTS
+      end
     end
   end
 end

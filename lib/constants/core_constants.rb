@@ -3,7 +3,7 @@ CURRENT_VERSION = {
   classic_era: 105,
   classic_progression: 312,
   classic_anniversary: 203,
-  classic_forever: 3,
+  classic_forever: 4,
 }
 
 GAME_VERSIONS_WITHOUT_API = %w[].freeze
@@ -1059,9 +1059,7 @@ HEADER = {
       head neck shoulder back chest wrist hands waist legs feet
       finger_1 finger_2 trinket_1 trinket_2 main_hand off_hand ranged
     ].flat_map { |slot| %w[ilvl id name quality].map { |field| "#{slot}_#{field}" } },
-    *%w[
-      head shoulder back chest wrist hands legs feet main_hand off_hand ranged
-    ].flat_map { |slot| %w[enchant_name enchant_quality].map { |field| "#{slot}_#{field}" } },
+    *CLASSIC_FOREVER_ENCHANT_SLOTS.flat_map { |slot| %w[enchant_name enchant_quality].map { |field| "#{slot}_#{field}" } },
     *(1..2).flat_map { |index| %w[name rank max_rank].map { |field| "profession_#{index}_#{field}" } },
     'honor_level',
     'honor_title',

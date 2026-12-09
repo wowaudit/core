@@ -29,3 +29,5 @@ FOREVER_FERAL_BEAR_SPEC_ID = 104
 # Talent definition ids. A bear build takes Thick Hide without Shredding Attacks, anything else in Feral is a cat.
 FOREVER_THICK_HIDE = 134403
 FOREVER_SHREDDING_ATTACKS = 134406
+
+CLASSIC_FOREVER_ENCHANT_SLOTS = (CLASSIC_ERA_ENCHANT_SLOTS + ['neck']).freeze

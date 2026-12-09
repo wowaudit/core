@@ -106,8 +106,12 @@ module Audit
         []
       end
 
+      def enchant_slots
+        CLASSIC_ERA_ENCHANT_SLOTS
+      end
+
       def check_enchant(item, equipped_item)
-        if CLASSIC_ERA_ENCHANT_SLOTS.include? item
+        if enchant_slots.include? item
           begin
             # Only Hunters need ranged enchants
             return if item == 'ranged' && @character.character.class_id != 3
