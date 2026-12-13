@@ -33,7 +33,7 @@ module Audit
       # The faction and active spec are not available in the guild members API
       self.faction_id = FACTIONS.invert[data.faction.name] if data.faction.present?
       # Game versions with rulesets derive the spec from talents, their active spec ids are not playable specializations
-      if data.active_spec.present? && !GAME_VERSIONS_WITH_RULESETS.include?(realm&.game_version.to_s)
+      if data.active_spec.present? && !DERIVED_SPEC_GAME_VERSIONS.include?(realm&.game_version.to_s)
         self.current_spec_id = data.active_spec.id
       end
     end

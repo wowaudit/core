@@ -102,8 +102,8 @@ module Audit
         ItemLevels.lookup(@realm.game_version, equipped_item[:item][:id]) || 0
       end
 
-      def bonus_ids(_equipped_item)
-        []
+      def bonus_ids(equipped_item)
+        equipped_item[:bonus_list] || []
       end
 
       def enchant_slots

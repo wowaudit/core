@@ -187,6 +187,9 @@ module Wowaudit
       end
 
       def new_achievement_uid
+        # These game versions have no stable identification achievements. Forever's
+        # response would collapse to the class id and loosen transfer checks.
+        return if GAME_VERSIONS_WITHOUT_ACHIEVEMENTS.include?(@character.realm.game_version.to_s)
         return unless @response[:achievements]&.is_a? Array
 
         @achievements = @response[:achievements].group_by{ |ach| ach[:id] }.transform_values(&:first)
@@ -222,8 +225,8 @@ module Wowaudit
         update_field(target, :faction_id, FACTIONS.invert[@response.dig(:faction, :name)])
         update_field(target, :name, @response.dig(:name))
         update_field(target, :class_id, @response.dig(:character_class, :id))
-        # Their spec ids don't match the playable specializations, so the spec is derived from the talents instead
-        if with_rulesets
+        # Ruleset, era, and anniversary spec ids are talent-tree ids, so the spec is derived from the talents.
+        if DERIVED_SPEC_GAME_VERSIONS.include?(@character.realm.game_version.to_s)
           update_field(target, :current_spec_id, @derived_spec_id) if @derived_spec_id
         else
           update_field(target, :current_spec_id, @response.dig(:active_spec, :id))

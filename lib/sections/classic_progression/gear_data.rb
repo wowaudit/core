@@ -43,6 +43,9 @@ module Audit
               'enchant' => check_enchant(item, equipped_item),
               'sockets' => check_sockets(item, equipped_item),
             }
+            if (reforge = reforge_id(equipped_item))
+              @character.details['current_gear'][item]['reforge'] = reforge
+            end
 
             if equipped_item[:quality][:type].to_sym == :HEIRLOOM
               @character.details['current_gear'][item]['ilvl'] = 187
@@ -95,6 +98,16 @@ module Audit
         @character.data['gem_list'] = @character.gems.join('|')
         @character.data['meta_gem'] = @character.data['meta_gem_quality'] == 4 ? 'yes' : 'no'
         @character.data['upgrade_steps_missing'] = upgrade_steps_missing
+      end
+
+      def reforge_id(equipped_item)
+        return unless equipped_item
+
+        id = equipped_item.dig(:reforge, :id)
+        return id if id
+
+        enchantment = equipped_item[:enchantments]&.find { |entry| entry.dig(:enchantment_slot, :type).to_s.include?('REFORGE') }
+        enchantment&.dig(:source_item, :id) || enchantment&.[](:enchantment_id)
       end
 
       def check_sockets(item, equipped_item)

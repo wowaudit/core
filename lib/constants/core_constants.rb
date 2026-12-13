@@ -3,13 +3,16 @@ CURRENT_VERSION = {
   classic_era: 105,
   classic_progression: 312,
   classic_anniversary: 203,
-  classic_forever: 4,
+  classic_forever: 5,
 }
 
 GAME_VERSIONS_WITHOUT_API = %w[].freeze
 
 # Characters and guilds are addressed by name (and surname) only, their ruleset maps to one of our realms
 GAME_VERSIONS_WITH_RULESETS = %w[classic_forever].freeze
+
+# Era and anniversary active-spec ids are talent-tree ids, so the spec is derived from the trees. Not a ruleset.
+DERIVED_SPEC_GAME_VERSIONS = (GAME_VERSIONS_WITH_RULESETS + %w[classic_era classic_anniversary]).freeze
 
 GAME_VERSIONS_WITHOUT_ACHIEVEMENTS = %w[classic_era classic_anniversary classic_forever].freeze
 
@@ -75,16 +78,19 @@ FIELDS = {
   classic_era: [
     :equipment,
     :pvp_summary,
+    :specializations,
     :status,
   ],
   classic_progression: [
     :equipment,
     :achievements,
     :achievement_statistics,
+    :professions,
     :pvp_summary,
     :pvp_bracket_2v2,
     :pvp_bracket_3v3,
     :pvp_bracket_5v5,
+    :specializations,
     :status,
   ],
   classic_anniversary: [
@@ -93,9 +99,11 @@ FIELDS = {
     :pvp_bracket_2v2,
     :pvp_bracket_3v3,
     :pvp_bracket_5v5,
+    :specializations,
     :status,
   ],
   classic_forever: [
+    :achievements,
     :completed_quests,
     :equipment,
     :professions,
@@ -1070,6 +1078,9 @@ HEADER = {
     'tier_3_status',
     'dalaran_sewers_attuned',
     'onyxia_attuned',
+    'raids_normal',
+    'achievements_completed',
+    'legacy_points',
   ],
 }
 
