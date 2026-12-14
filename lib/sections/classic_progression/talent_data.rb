@@ -18,12 +18,30 @@ module Audit
       private
 
       def selected_talents
-        groups = @data.dig(:specializations, :specialization_groups)
-        group = Array(groups).find { |entry| entry[:is_active] } || Array(groups).first
-        trees = group ? group[:specializations] : @data.dig(:specializations, :specializations)
-        entries = Array(trees).flat_map { |tree| tree.is_a?(Hash) ? (tree[:talents] || [tree]) : [] }
-        entries = Array(@data.dig(:specializations, :talents)) if entries.empty?
-        entries.filter_map { |talent| talent_row(talent) if talent.is_a?(Hash) }
+        talent_entries.filter_map { |talent| talent_row(talent) if talent.is_a?(Hash) }
+      end
+
+      # Some characters return a hash of specialization groups. Others return the specs themselves as an array, and
+      # digging a symbol out of that array raises.
+      def talent_entries
+        field = @data[:specializations] if @data.is_a?(Hash)
+        case field
+        when Array
+          active = field.find { |entry| entry.is_a?(Hash) && entry[:is_active] } || field.first
+          active.is_a?(Hash) ? Array(active[:talents]) : []
+        when Hash
+          groups = field[:specialization_groups]
+          if groups.is_a?(Array)
+            group = groups.find { |entry| entry.is_a?(Hash) && entry[:is_active] } || groups.first
+            if group.is_a?(Hash)
+              from_trees = Array(group[:specializations]).flat_map { |tree| tree.is_a?(Hash) ? Array(tree[:talents]) : [] }
+              return from_trees if from_trees.any?
+            end
+          end
+          Array(field[:talents])
+        else
+          []
+        end
       end
 
       def talent_row(talent)
@@ -48,11 +66,27 @@ module Audit
       end
 
       def glyph_ids
-        glyphs = @data.dig(:specializations, :glyphs) || {}
+        glyphs = glyphs_payload
         {
           'major' => ids(glyphs[:major_glyphs] || glyphs[:major]),
           'minor' => ids(glyphs[:minor_glyphs] || glyphs[:minor]),
         }
+      end
+
+      def glyphs_payload
+        field = @data[:specializations] if @data.is_a?(Hash)
+        case field
+        when Hash
+          return field[:glyphs] if field[:glyphs].is_a?(Hash)
+
+          group = Array(field[:specialization_groups]).find { |entry| entry.is_a?(Hash) && entry[:is_active] }
+          group.is_a?(Hash) && group[:glyphs].is_a?(Hash) ? group[:glyphs] : {}
+        when Array
+          entry = field.find { |item| item.is_a?(Hash) && item[:glyphs].is_a?(Hash) }
+          entry ? entry[:glyphs] : {}
+        else
+          {}
+        end
       end
 
       def ids(entries)

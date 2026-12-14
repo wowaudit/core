@@ -16,7 +16,10 @@ module Audit
       }.freeze
 
       def add
-        group = (@data.dig(:specializations, :specialization_groups) || []).find { |spec_group| spec_group[:is_active] }
+        specs = @data[:specializations] if @data.is_a?(Hash)
+        return unless specs.is_a?(Hash)
+
+        group = Array(specs[:specialization_groups]).find { |spec_group| spec_group.is_a?(Hash) && spec_group[:is_active] }
         return unless group
 
         class_id = @data.dig(:character_class, :id) || @temp_character.class_id
@@ -31,7 +34,7 @@ module Audit
               'tree' => index + 1,
               'id' => talent.dig(:talent, :id),
               'spell_id' => talent.dig(:spell_tooltip, :spell, :id),
-              'name' => talent.dig(:talent, :name),
+              'name' => talent.dig(:talent, :name) || talent.dig(:spell_tooltip, :spell, :name),
               'rank' => talent[:talent_rank].to_i,
             }
           end
@@ -44,7 +47,8 @@ module Audit
       private
 
       def tree_index(class_id, tree)
-        name = tree.dig(:specialization, :name).to_s
+        # Forever nests the name under specialization. Era and anniversary put it on the tree as specialization_name.
+        name = tree.dig(:specialization, :name).presence || tree[:specialization_name].to_s
         index = (TREE_NAMES[class_id] || []).index { |names| names.any? { |candidate| name.casecmp?(candidate) } }
         return index if index
 
