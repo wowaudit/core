@@ -1079,6 +1079,7 @@ HEADER = {
     'dalaran_sewers_attuned',
     'onyxia_attuned',
     'raids_normal',
+    'WCL_normal',
     'achievements_completed',
     'legacy_points',
   ],

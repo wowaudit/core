@@ -42,6 +42,7 @@ module Audit
             Audit::ClassicForever::QuestData,
             Audit::ClassicForever::InstanceData,
             Audit::ClassicForever::TalentData,
+            Audit::ClassicForever::ExternalData,
             Audit::ClassicEra::PvPData,
           ],
         }[realm.game_version.to_sym].each do |type|

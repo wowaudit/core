@@ -503,4 +503,5 @@ WCL_IDS = {
   classic_era: VALID_RAIDS[:classic_era].map{ |raid| raid["encounters"].map{ |encounter| encounter["id"].to_s } }.flatten,
   classic_progression: VALID_RAIDS[:classic_progression].map{ |raid| raid["encounters"].map{ |encounter| encounter["id"].to_s } }.flatten,
   classic_anniversary: VALID_RAIDS[:classic_anniversary].map{ |raid| raid["encounters"].map{ |encounter| encounter["id"].to_s } }.flatten,
+  classic_forever: VALID_RAIDS[:classic_forever].map{ |raid| raid["encounters"].map{ |encounter| encounter["id"].to_s } }.flatten,
 }

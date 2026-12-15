@@ -9,7 +9,7 @@ module Wowaudit
           Audit.timestamp = region
           RBattlenet.set_options(namespace: namespace, region: region, locale: (region == "US" ? "en_US" : "en_GB"), response_type: :hash, concurrency: 25, timeout: 60, retries: 5, eager_children: true)
 
-          media_field = characters.any? { |ch| ch.media_zone.nil? } ? [:media] : []
+          media_field = self.media_field_for(characters)
 
           RBattlenet::Wow::Character.find(
             characters.map do |ch|
@@ -69,6 +69,18 @@ module Wowaudit
         else
           Audit::Logger.t(INFO_TEAM_EMPTY, team_id)
         end
+      end
+
+      # Ruleset renders now live under character/<prefix>/<zone>. A stored zone
+      # alone still needs one media fetch so the prefix can be recorded.
+      def self.media_field_for(characters)
+        characters.any? { |character| needs_media?(character) } ? [:media] : []
+      end
+
+      def self.needs_media?(character)
+        return true if character.media_zone.nil?
+
+        GAME_VERSIONS_WITH_RULESETS.include?(character.realm.game_version.to_s) && character.media_prefix.nil?
       end
 
       def self.subject_for(character)

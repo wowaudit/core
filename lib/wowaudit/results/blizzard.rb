@@ -229,13 +229,18 @@ module Wowaudit
         if DERIVED_SPEC_GAME_VERSIONS.include?(@character.realm.game_version.to_s)
           update_field(target, :current_spec_id, @derived_spec_id) if @derived_spec_id
         else
-          update_field(target, :current_spec_id, @response.dig(:active_spec, :id))
+          # "Initial" (1449) and 0 are Blizzard's placeholder before a specialization is chosen.
+          active = @response[:active_spec]
+          spec_id = active&.dig(:id).to_i
+          if active && (spec_id <= 0 || active[:name].to_s.casecmp?('initial'))
+            update_field(target, :current_spec_id, nil)
+          elsif spec_id.positive?
+            update_field(target, :current_spec_id, spec_id)
+          end
         end
 
         update_field(target, :level, @response[:level])
-        if (media_zone = (@response[:media] && @response[:media][:assets].first[:value].split('/')[-2] rescue nil))
-          update_field(target, :media_zone, media_zone)
-        end
+        store_media(target)
 
         update_field(target, :achievement_uid, new_achievement_uid) if new_achievement_uid
 
@@ -248,6 +253,30 @@ module Wowaudit
         if @commit_changes
           Wowaudit::Metadata.store(self)
         end
+      end
+
+      def store_media(target)
+        assets = @response.dig(:media, :assets)
+        return unless assets.is_a?(Array)
+
+        asset = assets.find { |item| item[:key] == "avatar" } || assets.first
+        prefix, zone = self.class.media_location(asset&.dig(:value))
+        return unless zone
+
+        update_field(target, :media_zone, zone)
+        update_field(target, :media_prefix, prefix)
+      end
+
+      # Newer renders are .../character/<prefix>/<zone>/<id>-avatar.jpg.
+      # The prefix is a per-character directory; the zone is still id % 256.
+      def self.media_location(url)
+        parts = url.to_s.split("/")
+        zone = parts[-2]
+        return unless zone.to_s.match?(/\A\d+\z/)
+
+        prefix = parts[-3].to_s
+        prefix = prefix.match?(/\A\d+\z/) ? prefix.to_i : nil
+        [prefix, zone.to_i]
       end
 
       def update_field(entity, field, value)
