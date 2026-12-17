@@ -13,12 +13,7 @@ module Audit
         @character.data["off_hand_enchant_name"] = ''
         @character.data["ranged_enchant_quality"] = ''
         @character.data["ranged_enchant_name"] = ''
-        tier_statuses = {
-          '1' => 0,
-          '2' => 0,
-          '2.5' => 0,
-          '3' => 0
-        }
+        tier_statuses = tier_items_by_slot.keys.to_h { |tier| [tier, 0] }
         tier_finger_counted = false
 
         ITEMS[@realm.game_version.to_sym].each do |item|
@@ -46,10 +41,10 @@ module Audit
 
             @character.ilvl += item_level(equipped_item)
 
-            CLASSIC_ERA_TIER_ITEMS_BY_SLOT.each do |tier, slots|
+            tier_items_by_slot.each do |tier, slots|
               generic_item = item.split('_').first
               if slots.keys.include? generic_item
-                if CLASSIC_ERA_TIER_ITEMS[tier].include?(equipped_item[:item][:id].to_i)
+                if slots.values.flatten.include?(equipped_item[:item][:id].to_i)
                   @character.details["tier_#{tier}_#{generic_item}"] = true
                   (@character.details["tier_items_t#{tier}"] ||= {})[generic_item] = {
                     'ilvl' => @character.details['current_gear'][item]['ilvl']
@@ -108,6 +103,10 @@ module Audit
 
       def enchant_slots
         CLASSIC_ERA_ENCHANT_SLOTS
+      end
+
+      def tier_items_by_slot
+        CLASSIC_ERA_TIER_ITEMS_BY_SLOT
       end
 
       def check_enchant(item, equipped_item)

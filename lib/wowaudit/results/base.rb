@@ -44,7 +44,8 @@ module Wowaudit
 
       def tier_items_metadata
         tiers_by_slot = case @character.realm.game_version
-        when 'classic_era', 'classic_forever' then CLASSIC_ERA_TIER_ITEMS_BY_SLOT
+        when 'classic_era' then CLASSIC_ERA_TIER_ITEMS_BY_SLOT
+        when 'classic_forever' then CLASSIC_FOREVER_TIER_ITEMS_BY_SLOT
         when 'classic_anniversary' then TBC_TIER_ITEMS_BY_SLOT
         when 'classic_progression' then MOP_TIER_ITEMS_BY_SLOT
         end

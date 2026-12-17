@@ -3,7 +3,7 @@ CURRENT_VERSION = {
   classic_era: 105,
   classic_progression: 312,
   classic_anniversary: 203,
-  classic_forever: 5,
+  classic_forever: 6,
 }
 
 GAME_VERSIONS_WITHOUT_API = %w[].freeze
@@ -1072,10 +1072,7 @@ HEADER = {
     'honor_level',
     'honor_title',
     'honorable_kills',
-    'tier_1_status',
-    'tier_2_status',
-    'tier_2.5_status',
-    'tier_3_status',
+    *CLASSIC_FOREVER_TIER_ITEMS_BY_SLOT.flat_map { |tier, slots| ["tier_#{tier}_status", *slots.keys.map { |slot| "tier_#{tier}_#{slot}" }] },
     'dalaran_sewers_attuned',
     'onyxia_attuned',
     'raids_normal',

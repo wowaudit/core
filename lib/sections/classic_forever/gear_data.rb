@@ -13,6 +13,10 @@ module Audit
       def enchant_slots
         CLASSIC_FOREVER_ENCHANT_SLOTS
       end
+
+      def tier_items_by_slot
+        CLASSIC_FOREVER_TIER_ITEMS_BY_SLOT
+      end
     end
   end
 end

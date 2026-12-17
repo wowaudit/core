@@ -39,8 +39,6 @@ CLASSIC_ERA_TIER_ITEMS_BY_SLOT = {
   }
 }
 
-CLASSIC_ERA_TIER_ITEMS = CLASSIC_ERA_TIER_ITEMS_BY_SLOT.transform_values { |tier| tier.values.flatten }
-
 CLASSIC_ERA_LEGENDARIES = {
   17182 => "sulfuras",
   19019 => "thunderfury",

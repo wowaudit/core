@@ -196,7 +196,7 @@ module Audit
       end
 
       if realm.game_version == 'classic_era' || realm.game_version == 'classic_forever'
-        CLASSIC_ERA_TIER_ITEMS_BY_SLOT.each do |tier, slots|
+        (realm.game_version == 'classic_era' ? CLASSIC_ERA_TIER_ITEMS_BY_SLOT : CLASSIC_FOREVER_TIER_ITEMS_BY_SLOT).each do |tier, slots|
           key = "tier_items_t#{tier}"
           details[key] = slots.keys.map { |slot| [slot, { 'ilvl' => 0 }] }.to_h unless details[key].is_a?(Hash)
         end
